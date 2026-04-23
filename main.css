@@ -1,0 +1,247 @@
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    animation: backgroundAnimation 10s infinite alternate;
+}
+
+@keyframes backgroundAnimation {
+    0% { background: linear-gradient(135deg, #ff9a9e, #fad0c4); }
+    100% { background: linear-gradient(135deg, #fad0c4, #ffdde1); }
+}
+
+h1 {
+    color: #d63384;
+    font-size: 2em;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid transparent;
+    display: inline-block;
+
+    animation: typing 3s steps(40) forwards, glow 1.5s infinite alternate;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes glow {
+    0% { text-shadow: 2px 2px 5px rgba(255, 105, 180, 0.5); }
+    100% { text-shadow: 4px 4px 10px rgba(255, 20, 147, 0.8); }
+}
+
+p {
+    opacity: 1;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Điều chỉnh để phù hợp với nhiều kích thước màn hình */
+    gap: 15px;
+    padding: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Giữ ảnh vuông trên mọi thiết bị */
+    object-fit: cover;
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.1);
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.3);
+}
+.modal {
+    display:none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+.modal-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+/* Hiệu ứng mờ nền khi mở modal */
+.modal.active {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    display: flex;
+    /* background: white; */
+    background: url('./img/cssbg.webp') no-repeat center center;
+    background-size: cover;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 90%;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+    position: relative;
+}
+
+.modal img {
+    width: 90vw;
+    max-width: 651px;
+    aspect-ratio: 1 / 1;
+    max-height: 80vh;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.modal-text {
+    width: 100%;
+    font-size: 16px;
+    color: #d63384;
+    text-align: center;
+}
+
+.modal-text h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d63384;
+    text-align: center;
+    background: rgba(5, 114, 141, 0.13);
+    border-radius: 5px;
+    padding: 7px;
+}
+
+.modal-text p {
+    font-size: 16px;
+    color: black;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-height: 150px;
+    overflow-y: auto;
+    text-align: center;
+}
+
+.modal button {
+    padding: 8px 16px;
+    font-size: 14px;
+    background: #d63384;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+
+
+/* Cải thiện Responsive */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5em;
+    }
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    .modal-content {
+        max-width: 95%;
+        padding: 8px;
+    }
+    .modal img {
+        width: 80vw;
+        max-height: 70vh;
+    }
+    .modal-text {
+        font-size: 14px;
+    }
+    .modal-text h2 {
+        font-size: 18px;
+    }
+    .modal-text p {
+        font-size: 14px;
+    }
+    .modal button {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+/* Định dạng nút Gift */
+/* .gift-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #ff69b4;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s;
+}
+
+.gift-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+} */
+
+/* Định dạng modal ảnh quà */
+/* #giftModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+#giftModal.active {
+    display: flex !important;
+}
+
+#giftModal .modal-content {
+    background: url('./img/cssbg.webp') no-repeat center center;
+    background-size: cover;
+    padding: 10px;
+    border-radius: 10px;
+    max-width: 90%;
+    align-items: center;
+    gap: 10px;
+    flex-direction: column;
+    position: relative;
+}
+
+#giftModal img#giftImg {
+    width: 90vw;
+    max-width: 500px;
+    aspect-ratio: 1 / 1;
+    max-height: 80vh;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#giftModal button {
+    padding: 8px 16px;
+    font-size: 14px;
+    background: #d63384;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+} */
